@@ -1,12 +1,12 @@
-# PFDNN
+# SFDNN
 
-## PFDNN: A Three-Stage Progressive Training Framework with Physical-Frequency Decomposition for Solving Multi-Scale PDEs
+## SFDNN: A Three-Stage Progressive Training Framework with Spatial-Frequency Decomposition for Solving Multi-Scale PDEs
 
 This repository contains the implementation and numerical experiment notebooks associated with the manuscript:
 
-**PFDNN: A Three-Stage Progressive Training Framework with Physical-Frequency Decomposition for Solving Multi-Scale PDEs**
+**SFDNN: A Three-Stage Progressive Training Framework with Spatial-Frequency Decomposition for Solving Multi-Scale PDEs**
 
-PFDNN is a physics-informed neural network framework designed for multi-scale partial differential equations (PDEs) with spatially varying frequency content. The method combines **physics-driven adaptive spatial decomposition**, **subdomain-specific frequency adaptation**, and a **progressive global-local training strategy**.
+SFDNN is a physics-informed neural network framework designed for multi-scale partial differential equations (PDEs) with spatially varying frequency content. The method combines **physics-driven adaptive spatial decomposition**, **subdomain-specific frequency adaptation**, and a **progressive global-local training strategy**.
 
 ---
 
@@ -14,7 +14,7 @@ PFDNN is a physics-informed neural network framework designed for multi-scale pa
 
 Standard physics-informed neural networks (PINNs) often struggle with multi-scale PDEs because of spectral bias: low-frequency components are typically learned much faster than high-frequency components. This difficulty becomes more pronounced when high-frequency structures are localized in only part of the computational domain.
 
-PFDNN addresses this problem through a three-stage framework:
+SFDNN addresses this problem through a three-stage framework:
 
 1. **Global base-network pre-training**  
    A global low-frequency network is first trained over the entire domain to capture the coarse solution structure and provide physics-based diagnostic fields.
@@ -43,7 +43,7 @@ The final approximation is represented as a global base solution plus window-wei
 
 ## Numerical Experiments in the Manuscript
 
-The manuscript evaluates PFDNN on eight two-dimensional benchmark settings:
+The manuscript evaluates SFDNN on eight two-dimensional benchmark settings:
 
 1. Variable-frequency function fitting
 2. Baseline Poisson equation
@@ -58,11 +58,11 @@ The principal comparisons include:
 
 - Standard PINN
 - MscaleDNN
-- PFDNN V1
-- PFDNN V2
+- SFDNN V1
+- SFDNN V2
 - Additional control models used in the corresponding experiments
 
-PFDNN V1 combines adaptive spatial decomposition with fixed local frequency scales, while **PFDNN V2 further introduces learnable subdomain-specific frequency scales**.
+SFDNN V1 combines adaptive spatial decomposition with fixed local frequency scales, while **SFDNN V2 further introduces learnable subdomain-specific frequency scales**.
 
 ---
 
@@ -71,7 +71,7 @@ PFDNN V1 combines adaptive spatial decomposition with fixed local frequency scal
 The repository is currently being organized experiment by experiment. The present public version contains the following notebook set:
 
 ```text
-PFDNN/
+SFDNN/
 ├── README.md
 └── 4.2.2/
     ├── 偏微分PINN.ipynb
@@ -83,7 +83,7 @@ PFDNN/
     └── 偏微分求解可视化.ipynb
 ```
 
-The notebooks include baseline PINN and MscaleDNN implementations, PFDNN V1/V2 implementations, control experiments, and visualization utilities.
+The notebooks include baseline PINN and MscaleDNN implementations, SFDNN V1/V2 implementations, control experiments, and visualization utilities.
 
 > **Note:** Additional experiment folders and reproducibility files will be added as the repository is finalized for manuscript submission.
 
@@ -118,8 +118,8 @@ GPU acceleration is recommended for the larger PDE experiments.
 Clone the repository:
 
 ```bash
-git clone https://github.com/Aloune404/PFDNN.git
-cd PFDNN
+git clone https://github.com/Aloune404/SFDNN.git
+cd SFDNN
 ```
 
 Start Jupyter:
@@ -128,7 +128,7 @@ Start Jupyter:
 jupyter notebook
 ```
 
-Then open the notebook corresponding to the desired baseline or PFDNN variant.
+Then open the notebook corresponding to the desired baseline or SFDNN variant.
 
 For a fair comparison, the training configuration, sampling strategy, network architecture, and optimization parameters should be kept consistent with those reported in the manuscript and the corresponding notebook.
 
@@ -136,7 +136,7 @@ For a fair comparison, the training configuration, sampling strategy, network ar
 
 ## Method Summary
 
-The PFDNN approximation is represented by
+The SFDNN approximation is represented by
 
 ```text
 u(x) = u_base(x) + sum_i phi_i(x) * u_sub^(i)(r_i(x))
@@ -171,7 +171,7 @@ Before the archival release, this repository will be expanded to include:
 
 ## Citation
 
-The manuscript is currently under submission. If you use this code or build upon PFDNN, please cite the associated paper once the bibliographic information becomes available.
+The manuscript is currently under submission. If you use this code or build upon SFDNN, please cite the associated paper once the bibliographic information becomes available.
 
 A BibTeX entry will be added here after publication.
 
@@ -192,7 +192,7 @@ Corresponding author: xiaoxufeng111@sina.com
 
 The source code and implementation associated with this work are publicly available at:
 
-https://github.com/Aloune404/PFDNN
+https://github.com/Aloune404/SFDNN
 
 ---
 
